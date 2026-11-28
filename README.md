@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BioMarQ: Prodrome
 
-## Getting Started
+**One test. Many diseases. Always doctor-approved.**
 
-First, run the development server:
+A hackathon prototype of a **doctor-in-the-loop lab report platform** with wearable-based early warning.
+
+> Prototype · Synthetic data only · Clinical decision support, not a diagnosis.
+
+## The flow
+
+1. A lab uploads results (CSV, messy CSV or a photo of a report).
+2. Tests are **normalised** and rules flag abnormal values.
+3. The same panel is **screened for several diseases**, starting with the doctor's suspected one.
+4. A **trend engine** compares results with the patient's own history.
+5. An **AI draft report** is generated, clearly badged as a draft.
+6. The **doctor edits and approves** it and adds a treatment plan.
+7. Only then does the **patient** see a plain-language report, and they can share their record with another doctor by QR or patient ID with OTP approval and a time limit.
+
+## Early warning from wearables
+
+Prodrome watches heart rate, HRV, SpO₂, skin temperature and motion against the person's own baseline, local population data and **real Chennai weather and air quality** (Open-Meteo). When something looks off it asks targeted questions and recommends seeing a doctor. Wearable data is simulated in the prototype.
+
+## Safety rules built in
+
+- Patients never see AI drafts, only approved reports.
+- Report versions are append-only: AI draft → doctor edited → approved.
+- Wording is always "suggests" or "consider", never "you have X".
+
+## Tech
+
+Next.js (App Router) · TypeScript · Tailwind CSS · shadcn/ui · Recharts · Zustand · Supabase (optional shared sync)
+
+## Run it locally
 
 ```bash
+npm install
+cp .env.example .env.local   # optional: leave empty to run fully in the browser
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Separate dashboards for **lab**, **doctor**, **patient** and **admin** roles.

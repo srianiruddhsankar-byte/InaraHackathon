@@ -2,7 +2,9 @@
 
 **One test. Many diseases. Always doctor-approved.**
 
-A hackathon prototype of a **doctor-in-the-loop lab report platform** with wearable-based early warning.
+A hackathon prototype of a **doctor-in-the-loop lab report platform** with wearable-based early warning, built for the **Inara Hackathon** by a team of 4. I built all of the software and shared the design work.
+
+In our internal testing it made communication between the lab, the doctor and the patient clearer. It has not been tested in a hospital.
 
 > Prototype · Synthetic data only · Clinical decision support, not a diagnosis.
 
